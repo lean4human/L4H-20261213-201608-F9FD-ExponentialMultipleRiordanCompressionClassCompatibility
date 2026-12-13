@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "d9192703717ebb6f31ac30eb4efe0b664a573921e1efaae8136f13250a8669a0",
-      "source": {
-        "revision": "21ef45d27be94152ddb64dd8b1014626563f56f0",
-        "path": "README.md",
-        "sha256": "e9f8944ffeeb5a37f96f30bc5deec02cdec1bab45ede8e69c954793de3986de7",
-        "authors": [
-          "Tian-Xiao He"
-        ],
-        "locator": "Page 27, Section 6, Question 6.2, clause relating the finite-order conjugacy classes to those in the generalized Riordan groups.",
-        "prior_credit": "Tian-Xiao He posed the question and proved the weighted compression and fiber product description. The Trureturing contributors proved the finite-order compression compatibility criterion in the fourth conjunct of their formal theorem."
-      },
       "reading": {
         "en": {
           "statement": "For each residue $r$, choose a conjugacy class of finite-order elements in $R^{(r)}$ and write $(G_r,F_r)$ for the symbol of any representative. Prove that there exists a finite-order array $D\\in\\mathrm{EMR}_{\\ell}$ whose $r$th compression belongs to the chosen class for every $r$ if and only if there exists $\\omega\\in\\mathbb C$ such that $[x]F_r(x)=\\omega$ for every $r$.",
@@ -35,7 +23,43 @@
           "title": "指数多重 Riordan 群有限阶压缩共轭类的相容性",
           "value": "该判据确定广义 Riordan 群中给定的有限阶共轭类何时能同时作为同一个指数多重 Riordan 阵的剩余类压缩出现。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Width two and order one are included. The common slope is nonzero and a root of unity. Slope one is admissible, and even finite-order blocks can have different slopes.",
+        "correspondence": {
+          "conclusion": "One valid finite-order array realizes the chosen classes in every residue if and only if all representative substitutions have the same linear coefficient.",
+          "correspondence": "The Lean power recursion uses the group identity and multiplication. A valid intertwiner expresses conjugacy because it is invertible. The coefficient at degree one reads the conjugacy-invariant slope.",
+          "definitions": "Proposition 4.1 and Theorem 4.2 on printed page 16 identify the group with weighted residue blocks having a shared substitution and residue-specific multipliers. The nonzero factorial weights give the matrix realization of the Lean symbols.",
+          "hypotheses": "The field is complex and the width is at least two. Each representative has zero substitution constant, nonzero linear coefficient, nonzero multiplier constant and finite order.",
+          "reviewer": "site-review-dk2WMAgOQyaGgT2Vh1Pg7nIYtGjmf8A4ffzsqDYrHyk",
+          "scope": "The target covers simultaneous realizability of prescribed compressed classes within the relation clause of Question 6.2. The ambient class classification and the finite-group embedding question have separate scopes.",
+          "source_statement": "He asks on printed page 27, Section 6, Question 6.2, to relate finite-order conjugacy classes in the exponential multiple group to those in the generalized Riordan groups. The registered subquestion asks which families of the latter arise from one finite-order array."
+        },
+        "dependencies": "Propositions 2.2, 2.3 and 4.1 and Theorem 4.2 give the weighted symbol group and its law. Theorem 4.9 gives the finite-power background. The fourth conjunct of the fixed Trureturing theorem proves the compatibility criterion.",
+        "domains": "All series are complex formal power series. Natural numbers index terms and width. The finite residue type indexes one representative per block.",
+        "evidence": {
+          "audit_sha256": "3b11e51973b49de2c66bb0fc0d1fc8df399fea68cb7b5a8e2e042b32822d12fb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b42c39a748c93dc803a9060b40c001bc7a43e2f5d003ab5db7a3d520fc75ca02"
+        },
+        "nonvacuity": "At each allowed width the all-identity family has the identity lift. At width two, the identity block and the order-two block with multiplier one and substitution minus X have unequal slopes and satisfy the representative hypotheses.",
+        "preparer": "site-publication-21ef45d27be94152ddb64dd8b1014626563f56f0",
+        "reviewer": "site-review-dk2WMAgOQyaGgT2Vh1Pg7nIYtGjmf8A4ffzsqDYrHyk",
+        "source_sha256": "e9f8944ffeeb5a37f96f30bc5deec02cdec1bab45ede8e69c954793de3986de7",
+        "target_digest": "d9192703717ebb6f31ac30eb4efe0b664a573921e1efaae8136f13250a8669a0"
+      },
+      "source": {
+        "authors": [
+          "Tian-Xiao He"
+        ],
+        "locator": "Page 27, Section 6, Question 6.2, clause relating the finite-order conjugacy classes to those in the generalized Riordan groups.",
+        "path": "README.md",
+        "prior_credit": "Tian-Xiao He posed the question and proved the weighted compression and fiber product description. The Trureturing contributors proved the finite-order compression compatibility criterion in the fourth conjunct of their formal theorem.",
+        "revision": "21ef45d27be94152ddb64dd8b1014626563f56f0",
+        "sha256": "e9f8944ffeeb5a37f96f30bc5deec02cdec1bab45ede8e69c954793de3986de7"
+      },
+      "state": "ready",
+      "target_digest": "d9192703717ebb6f31ac30eb4efe0b664a573921e1efaae8136f13250a8669a0"
     }
   }
 }
