@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Width two is included. Widths zero and one lie outside the frozen quantifier.",
+      "clause": "domains",
+      "conclusion": "Every allowed width has a complete family with one representative per residue.",
+      "definitions": "Symbols are complex formal power series. Fin ℓ indexes the residues from zero through ℓ minus one.",
+      "dependencies": "Section 4 starts on page 15 with ℓ at least two. Proposition 4.1 uses the same residue range.",
+      "hypotheses": "Section 4 and the frozen assumptions impose the lower bound of two on the width.",
+      "nonvacuity": "At width two the identity block symbol can be chosen for both residues.",
+      "quantifiers": "The outer universal quantifier fixes every natural number of residues at least two before a family is chosen.",
+      "scope_and_credit": "He’s relation question is posed over the complex numbers in the exponential multiple group.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Residue zero uses (ℓn)! and the last residue uses (ℓn+ℓ−1)!. Entries across distinct residues vanish.",
+      "clause": "weighted-compressions",
+      "conclusion": "The Lean compression retains the common substitution and the multiplier for that residue.",
+      "definitions": "Proposition 4.1 uses factorial weights, common substitution, and multiplier G times the product of the first r Ψ series.",
+      "dependencies": "Equation (28) and Theorem 4.2 on page 16 identify the weighted matrix group with this symbol description.",
+      "hypotheses": "The factorial weights are nonzero over the complex numbers. The block symbol can be recovered from the matrix.",
+      "nonvacuity": "The substitution X and multiplier one give an identity matrix with every weight sequence in the question.",
+      "quantifiers": "The displayed entry formula holds for each pair of nonnegative compressed row and column indices in each residue.",
+      "scope_and_credit": "He proved the weighted compression and fiber product description. These results give the block interpretation of the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity uses X as substitution and one as each multiplier. These data meet all validity conditions.",
+      "clause": "validity-and-product",
+      "conclusion": "The product has substitution J evaluated at F and multiplier G times H evaluated at F, in the order of matrix multiplication.",
+      "definitions": "Each symbol has a substitution with zero constant term and nonzero slope and a family of unit multipliers.",
+      "dependencies": "Proposition 2.2 gives the symbol law. Theorem 4.2 applies it to the simultaneous weighted blocks.",
+      "hypotheses": "A zero substitution constant makes every contribution from an exponent above degree n vanish at degree n.",
+      "nonvacuity": "The substitution X and any family of nonzero constant multipliers give valid symbols.",
+      "quantifiers": "The substitution conditions hold for the shared series. The multiplier condition holds for every residue.",
+      "scope_and_credit": "The fiber product imposes a common substitution within each array and allows separate multipliers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity has finite order one. Individual orders may differ across the residues.",
+      "clause": "representatives",
+      "conclusion": "Representatives encode the prescribed classes. The slope is conjugacy invariant because slopes multiply in the abelian group of complex units.",
+      "definitions": "A one-residue symbol is the underlying symbol of a representative in the corresponding weighted group.",
+      "dependencies": "The weight-specific label isomorphism respects powers. The positive-power clause agrees with group-theoretic finite order.",
+      "hypotheses": "Each representative must be valid and have a positive power equal to the identity.",
+      "nonvacuity": "The family of identity block symbols satisfies the hypotheses at every allowed width.",
+      "quantifiers": "The target quantifies over every family of representatives indexed by the residues after fixing the width.",
+      "scope_and_credit": "This instantiates He’s relation clause with a prescribed finite-order conjugacy class in each generalized group.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness and all conjugators can be identity for the family of identity block classes.",
+      "clause": "finite-order-lift",
+      "conclusion": "Every compressed symbol of the witness is conjugate to its prescribed representative in the corresponding generalized group.",
+      "definitions": "The valid intertwiner C is invertible and satisfies C times the compression equals the representative times C.",
+      "dependencies": "Theorem 4.2 preserves compression and multiplication. Theorem 4.9 gives the positive-power criterion for multiple arrays.",
+      "hypotheses": "The array is valid and has a positive power equal to the identity. Each conjugator satisfies the block validity conditions.",
+      "nonvacuity": "The blocks with substitution minus X and multiplier one occur together in an array of order two.",
+      "quantifiers": "One array must realize the specified class for every residue. Each block may have its own conjugator.",
+      "scope_and_credit": "The conclusion treats simultaneous occurrence of the prescribed classes as the residue blocks of one finite-order array.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Slope one is admissible. Slope zero is excluded by validity and the existence of a residue.",
+      "clause": "linear-coefficient-criterion",
+      "conclusion": "Both directions are required. A lift forces equal slopes, and equal slopes allow a finite-order lift realizing all classes.",
+      "definitions": "The coefficient at degree one is the linear coefficient of the formal substitution.",
+      "dependencies": "He’s structural and finite-order results supply background. The fourth conjunct of the registered Trureturing theorem proves the compatibility criterion.",
+      "hypotheses": "Finite-order representatives have nonzero slope, which is a root of unity by multiplicativity of the slope.",
+      "nonvacuity": "The all-identity family gives a lift. At width two, identity and the block with substitution minus X and multiplier one have different slopes.",
+      "quantifiers": "One complex number is quantified existentially, with one equality required for every residue.",
+      "scope_and_credit": "He posed the relation question. Trureturing contributors proved this criterion. The other clauses concern ambient class classification and finite-group embeddings.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b42c39a748c93dc803a9060b40c001bc7a43e2f5d003ab5db7a3d520fc75ca02",
+  "repository": "lean4human/L4H-20261213-201608-F9FD-ExponentialMultipleRiordanCompressionClassCompatibility",
+  "reviewer_operation": "site-review-dk2WMAgOQyaGgT2Vh1Pg7nIYtGjmf8A4ffzsqDYrHyk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first sentence of He’s Question 6.2 on printed page 27 explicitly asks to relate the finite-order classes to those in the generalized Riordan groups. The frozen statement formulates the simultaneous realizability question within that clause. The audit covers the width and residue range, weighted symbols and their group law, the family of finite-order representatives, the existence of a single lift with conjugacy in every block, and both directions of the common linear coefficient criterion. Pages 16 and 19 supply the structural and finite-power background.",
+  "source_digest": "e9f8944ffeeb5a37f96f30bc5deec02cdec1bab45ede8e69c954793de3986de7",
+  "target_id": "proposition"
+}
