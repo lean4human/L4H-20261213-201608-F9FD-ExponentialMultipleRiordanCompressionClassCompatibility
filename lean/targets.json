@@ -9,5 +9,33 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-201608-F9FD-ExponentialMultipleRiordanCompressionClassCompatibility",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "d9192703717ebb6f31ac30eb4efe0b664a573921e1efaae8136f13250a8669a0",
+      "source": {
+        "revision": "21ef45d27be94152ddb64dd8b1014626563f56f0",
+        "path": "README.md",
+        "sha256": "e9f8944ffeeb5a37f96f30bc5deec02cdec1bab45ede8e69c954793de3986de7",
+        "authors": [
+          "Tian-Xiao He"
+        ],
+        "locator": "Page 27, Section 6, Question 6.2, clause relating the finite-order conjugacy classes to those in the generalized Riordan groups.",
+        "prior_credit": "Tian-Xiao He posed the question and proved the weighted compression and fiber product description. The Trureturing contributors proved the finite-order compression compatibility criterion in the fourth conjunct of their formal theorem."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each residue $r$, choose a conjugacy class of finite-order elements in $R^{(r)}$ and write $(G_r,F_r)$ for the symbol of any representative. Prove that there exists a finite-order array $D\\in\\mathrm{EMR}_{\\ell}$ whose $r$th compression belongs to the chosen class for every $r$ if and only if there exists $\\omega\\in\\mathbb C$ such that $[x]F_r(x)=\\omega$ for every $r$.",
+          "title": "Compatibility of finite-order compression classes in exponential multiple Riordan groups",
+          "value": "The criterion decides which prescribed finite-order classes of the generalized Riordan groups occur together as the residue compressions of an exponential multiple Riordan array."
+        },
+        "zh": {
+          "statement": "对每个剩余类 $r$，在 $R^{(r)}$ 中选择一个有限阶元素的共轭类，并以 $(G_r,F_r)$ 表示该类任一代表元的符号。证明存在有限阶阵 $D\\in\\mathrm{EMR}_{\\ell}$，使其第 $r$ 个压缩对每个 $r$ 都属于所选的共轭类，当且仅当存在 $\\omega\\in\\mathbb C$，使每个 $r$ 都满足 $[x]F_r(x)=\\omega$。",
+          "title": "指数多重 Riordan 群有限阶压缩共轭类的相容性",
+          "value": "该判据确定广义 Riordan 群中给定的有限阶共轭类何时能同时作为同一个指数多重 Riordan 阵的剩余类压缩出现。"
+        }
+      }
+    }
+  }
 }
