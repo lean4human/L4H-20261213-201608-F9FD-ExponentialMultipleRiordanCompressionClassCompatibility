@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Work over $\\mathbb C$ and let $\\ell\\ge 2$ be an integer. An element of $\\mathrm{EMR}_{\\ell}$ has residue blocks indexed by $0\\le r<\\ell$, with row and column indices $\\ell n+r$ and $\\ell k+r$.",
+      "id": "domains",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ ℓ : ℕ, 2 ≤ ℓ →\n    ∀ B : Fin ℓ → HeRiordanSymbols 1,\n      (∀ r, heRiordanValid (B r)) →\n      (∀ r, heRiordanFiniteOrder (B r)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each block the generalized Riordan group $R^{(r)}$ uses weights $w_{r,n}=(\\ell n+r)!$. With symbols $(G_r,F)$, the block entry is\n$$\n\\frac{w_{r,n}}{w_{r,k}}[x^n]\\bigl(G_r(x)F(x)^k\\bigr).\n$$\nEntries between distinct residue classes vanish.",
+      "id": "weighted-compressions",
+      "lean_fragment": "def heRiordanCompression {ℓ : ℕ} (D : HeRiordanSymbols ℓ) (r : Fin ℓ) :\n    HeRiordanSymbols 1 :=\n  (D.1, fun _ => D.2 r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The formal series satisfy $G_r(0)\\ne 0$ for every $r$, $F(0)=0$, and $[x]F(x)\\ne 0$. The substitution $F$ is shared across all residue blocks of one element. Multiplication in each block follows $(G,F)(H,J)=(G\\,H(F),J(F))$ in symbol coordinates.",
+      "id": "validity-and-product",
+      "lean_fragment": "abbrev HeRiordanSymbols (ℓ : ℕ) := PowerSeries ℂ × (Fin ℓ → PowerSeries ℂ)\n\ndef heRiordanValid {ℓ : ℕ} (D : HeRiordanSymbols ℓ) : Prop :=\n  D.1.constantCoeff = 0 ∧ D.1.coeff 1 ≠ 0 ∧ ∀ r, (D.2 r).constantCoeff ≠ 0\n\nnoncomputable def heRiordanSubstitute (F H : PowerSeries ℂ) : PowerSeries ℂ :=\n  PowerSeries.mk fun n =>\n    (Finset.range (n + 1)).sum fun j => H.coeff j * (F ^ j).coeff n\n\nnoncomputable def heRiordanMul {ℓ : ℕ} (D E : HeRiordanSymbols ℓ) :\n    HeRiordanSymbols ℓ :=\n  (heRiordanSubstitute D.1 E.1, fun r => D.2 r * heRiordanSubstitute D.1 (E.2 r))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each residue $r$, choose a conjugacy class of finite-order elements in $R^{(r)}$ and write $(G_r,F_r)$ for the symbol of any representative.",
+      "id": "representatives",
+      "lean_fragment": "    ∀ B : Fin ℓ → HeRiordanSymbols 1,\n      (∀ r, heRiordanValid (B r)) →\n      (∀ r, heRiordanFiniteOrder (B r)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that there exists a finite-order array $D\\in\\mathrm{EMR}_{\\ell}$ whose $r$th compression belongs to the chosen class for every $r$",
+      "id": "finite-order-lift",
+      "lean_fragment": "∃ D : HeRiordanSymbols ℓ, heRiordanValid D ∧ heRiordanFiniteOrder D ∧\n          ∀ r, heRiordanConjugate (heRiordanCompression D r) (B r))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "if and only if there exists $\\omega\\in\\mathbb C$ such that $[x]F_r(x)=\\omega$ for every $r$.",
+      "id": "linear-coefficient-criterion",
+      "lean_fragment": "↔\n        ∃ ω : ℂ, ∀ r, (B r).1.coeff 1 = ω)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-21ef45d27be94152ddb64dd8b1014626563f56f0",
+  "reading": {
+    "en": {
+      "contribution": "The target characterizes simultaneous occurrence by equality of the linear coefficients of the representative substitutions. Each residue retains its own multiplier.",
+      "credit": "Tian-Xiao He posed the relation question and proved the weighted compression, fiber product and finite-power results. Trureturing contributors proved the compatibility criterion in the fourth conjunct of the formal theorem for Question Six dot Two.",
+      "motivation": "The weighted residue blocks of one exponential multiple array share a substitution. The question asks which finite-order conjugacy classes can occur together.",
+      "statement": "For each residue $r$, choose a conjugacy class of finite-order elements in $R^{(r)}$ and write $(G_r,F_r)$ for the symbol of any representative. Prove that there exists a finite-order array $D\\in\\mathrm{EMR}_{\\ell}$ whose $r$th compression belongs to the chosen class for every $r$ if and only if there exists $\\omega\\in\\mathbb C$ such that $[x]F_r(x)=\\omega$ for every $r$.",
+      "title": "Compatibility of finite-order compression classes in exponential multiple Riordan groups"
+    },
+    "zh": {
+      "contribution": "冻结目标用各代表元代换级数的一次项系数是否相同，刻画这些共轭类能否由同一个有限阶阵同时实现。各剩余类保留各自的乘子。",
+      "credit": "Tian-Xiao He 提出了共轭类关系子问，并证明了带权压缩、纤维积和有限次幂判据。Trureturing 贡献者在问题六点二的形式化定理第四个合取项中证明了相容性判据。",
+      "motivation": "一个指数多重阵的各个带权剩余类压缩共用代换级数。题目要求判定哪些有限阶共轭类能同时出现。",
+      "statement": "对每个剩余类 $r$，在 $R^{(r)}$ 中选择一个有限阶元素的共轭类，并以 $(G_r,F_r)$ 表示该类任一代表元的符号。证明存在有限阶阵 $D\\in\\mathrm{EMR}_{\\ell}$，使其第 $r$ 个压缩对每个 $r$ 都属于所选的共轭类，当且仅当存在 $\\omega\\in\\mathbb C$，使每个 $r$ 都满足 $[x]F_r(x)=\\omega$。",
+      "title": "指数多重 Riordan 群有限阶压缩共轭类的相容性"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-201608-F9FD-ExponentialMultipleRiordanCompressionClassCompatibility",
+  "review_scope": {
+    "boundary_cases": "Width two and order one are included. The common slope is nonzero and a root of unity. Slope one is admissible, and even finite-order blocks can have different slopes.",
+    "correspondence": {
+      "conclusion": "One valid finite-order array realizes the chosen classes in every residue if and only if all representative substitutions have the same linear coefficient.",
+      "correspondence": "The Lean power recursion uses the group identity and multiplication. A valid intertwiner expresses conjugacy because it is invertible. The coefficient at degree one reads the conjugacy-invariant slope.",
+      "definitions": "Proposition 4.1 and Theorem 4.2 on printed page 16 identify the group with weighted residue blocks having a shared substitution and residue-specific multipliers. The nonzero factorial weights give the matrix realization of the Lean symbols.",
+      "hypotheses": "The field is complex and the width is at least two. Each representative has zero substitution constant, nonzero linear coefficient, nonzero multiplier constant and finite order.",
+      "reviewer": "site-review-dk2WMAgOQyaGgT2Vh1Pg7nIYtGjmf8A4ffzsqDYrHyk",
+      "scope": "The target covers simultaneous realizability of prescribed compressed classes within the relation clause of Question 6.2. The ambient class classification and the finite-group embedding question have separate scopes.",
+      "source_statement": "He asks on printed page 27, Section 6, Question 6.2, to relate finite-order conjugacy classes in the exponential multiple group to those in the generalized Riordan groups. The registered subquestion asks which families of the latter arise from one finite-order array."
+    },
+    "dependencies": "Propositions 2.2, 2.3 and 4.1 and Theorem 4.2 give the weighted symbol group and its law. Theorem 4.9 gives the finite-power background. The fourth conjunct of the fixed Trureturing theorem proves the compatibility criterion.",
+    "domains": "All series are complex formal power series. Natural numbers index terms and width. The finite residue type indexes one representative per block.",
+    "nonvacuity": "At each allowed width the all-identity family has the identity lift. At width two, the identity block and the order-two block with multiplier one and substitution minus X have unequal slopes and satisfy the representative hypotheses.",
+    "preparer": "site-publication-21ef45d27be94152ddb64dd8b1014626563f56f0",
+    "reviewer": "site-review-dk2WMAgOQyaGgT2Vh1Pg7nIYtGjmf8A4ffzsqDYrHyk",
+    "source_sha256": "e9f8944ffeeb5a37f96f30bc5deec02cdec1bab45ede8e69c954793de3986de7",
+    "target_digest": "d9192703717ebb6f31ac30eb4efe0b664a573921e1efaae8136f13250a8669a0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tian-Xiao He"
+    ],
+    "locator": "Page 27, Section 6, Question 6.2, clause relating the finite-order conjugacy classes to those in the generalized Riordan groups.",
+    "path": "README.md",
+    "prior_credit": "Tian-Xiao He posed the question and proved the weighted compression and fiber product description. The Trureturing contributors proved the finite-order compression compatibility criterion in the fourth conjunct of their formal theorem.",
+    "revision": "21ef45d27be94152ddb64dd8b1014626563f56f0",
+    "sha256": "e9f8944ffeeb5a37f96f30bc5deec02cdec1bab45ede8e69c954793de3986de7"
+  },
+  "source_digest": "e9f8944ffeeb5a37f96f30bc5deec02cdec1bab45ede8e69c954793de3986de7",
+  "sources": {
+    "README.md": {
+      "sha256": "e9f8944ffeeb5a37f96f30bc5deec02cdec1bab45ede8e69c954793de3986de7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\nabbrev HeRiordanSymbols (ℓ : ℕ) := PowerSeries ℂ × (Fin ℓ → PowerSeries ℂ)\n\ndef heRiordanValid {ℓ : ℕ} (D : HeRiordanSymbols ℓ) : Prop :=\n  D.1.constantCoeff = 0 ∧ D.1.coeff 1 ≠ 0 ∧ ∀ r, (D.2 r).constantCoeff ≠ 0\n\nnoncomputable def heRiordanSubstitute (F H : PowerSeries ℂ) : PowerSeries ℂ :=\n  PowerSeries.mk fun n =>\n    (Finset.range (n + 1)).sum fun j => H.coeff j * (F ^ j).coeff n\n\nnoncomputable def heRiordanMul {ℓ : ℕ} (D E : HeRiordanSymbols ℓ) :\n    HeRiordanSymbols ℓ :=\n  (heRiordanSubstitute D.1 E.1, fun r => D.2 r * heRiordanSubstitute D.1 (E.2 r))\n\nnoncomputable def heRiordanOne (ℓ : ℕ) : HeRiordanSymbols ℓ :=\n  (X, fun _ => 1)\n\nnoncomputable def heRiordanPow {ℓ : ℕ} (D : HeRiordanSymbols ℓ) :\n    ℕ → HeRiordanSymbols ℓ\n  | 0 => heRiordanOne ℓ\n  | n + 1 => heRiordanMul (heRiordanPow D n) D\n\ndef heRiordanFiniteOrder {ℓ : ℕ} (D : HeRiordanSymbols ℓ) : Prop :=\n  ∃ n : ℕ, 0 < n ∧ heRiordanPow D n = heRiordanOne ℓ\n\ndef heRiordanConjugate {ℓ : ℕ} (D E : HeRiordanSymbols ℓ) : Prop :=\n  ∃ C : HeRiordanSymbols ℓ, heRiordanValid C ∧\n    heRiordanMul C D = heRiordanMul E C\n\ndef heRiordanCompression {ℓ : ℕ} (D : HeRiordanSymbols ℓ) (r : Fin ℓ) :\n    HeRiordanSymbols 1 :=\n  (D.1, fun _ => D.2 r)\n\n/-- A family of finite-order residue-block classes occurs in one finite-order array\nif and only if their substitution series have a common linear coefficient. -/\ndef wishpool_target_prop : Prop :=\n  ∀ ℓ : ℕ, 2 ≤ ℓ →\n    ∀ B : Fin ℓ → HeRiordanSymbols 1,\n      (∀ r, heRiordanValid (B r)) →\n      (∀ r, heRiordanFiniteOrder (B r)) →\n      ((∃ D : HeRiordanSymbols ℓ, heRiordanValid D ∧ heRiordanFiniteOrder D ∧\n          ∀ r, heRiordanConjugate (heRiordanCompression D r) (B r)) ↔\n        ∃ ω : ℂ, ∀ r, (B r).1.coeff 1 = ω)\n",
+    "state": "preparing",
+    "target_digest": "d9192703717ebb6f31ac30eb4efe0b664a573921e1efaae8136f13250a8669a0"
+  },
+  "target_id": "proposition"
+}
